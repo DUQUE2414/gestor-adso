@@ -1,159 +1,140 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>@yield('title', 'Gestor ADSO')</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <style>
         body {
-            max-width: 980px;
+            max-width: 1100px;
             margin: 24px auto;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            color: #1e293b;
-            background: #f8fafc;
-            padding: 0 20px;
+            padding: 0 16px;
+            font-family: Arial, sans-serif;
+            color: #222;
         }
 
-        nav.app-header {
-            background: #0f172a;
-            padding: 16px 24px;
-            border-radius: 8px;
+        nav {
             margin-bottom: 24px;
         }
 
-        nav.app-header a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-            margin-right: 16px;
-        }
-
-        nav.app-header a:hover {
-            color: #38bdf8;
+        nav a,
+        a {
+            color: #006b3c;
         }
 
         .flash {
-            background: #f0fdf4;
-            color: #166534;
-            padding: 12px 16px;
-            border-radius: 6px;
-            border: 1px solid #bbf7d0;
-            margin-bottom: 20px;
-            font-size: 14px;
+            background: #e8f7ee;
+            border: 1px solid #9bd3ae;
+            padding: 10px;
+            margin: 12px 0;
         }
 
-        /* --- ESTILOS DE PAGINACIÓN CORREGIDOS Y FORZADOS --- */
-        .paginacion-contenedor nav {
+        .danger {
+            background: #fff0f0;
+            border: 1px solid #e0aaaa;
+            padding: 10px;
+            margin: 12px 0;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        input {
+            padding: 7px;
+            min-width: 280px;
+        }
+
+        button,
+        .button {
+            display: inline-block;
+            padding: 7px 12px;
+            cursor: pointer;
+        }
+
+        .toolbar {
             display: flex;
-            flex-direction: column;
+            gap: 16px;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            margin: 16px 0;
+            flex-wrap: wrap;
         }
 
-        /* Ocultar bloque responsive superior */
-        .paginacion-contenedor nav > div:first-child {
-            display: none !important;
+        .search-form {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
-        /* Contenedor inferior */
-        .paginacion-contenedor nav > div:last-child {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            gap: 10px !important;
-            width: 100% !important;
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
         }
 
-        /* Texto de resultados */
-        .paginacion-contenedor nav p {
-            font-size: 13px !important;
-            color: #64748b !important;
-            margin: 0 !important;
+        th,
+        td {
+            border: 1px solid #d7d7d7;
+            padding: 8px;
+            text-align: left;
         }
 
-        .paginacion-contenedor nav p span {
-            border: none !important;
-            padding: 0 !important;
-            background: transparent !important;
-            font-weight: 600 !important;
-            color: #334155 !important;
-            box-shadow: none !important;
+        th {
+            background: #f3f3f3;
         }
 
-        /* Lista horizontal */
-        .paginacion-contenedor ul {
-            display: flex !important;
-            list-style: none !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            gap: 6px !important;
-            align-items: center !important;
+        .actions {
+            white-space: nowrap;
         }
 
-        .paginacion-contenedor li {
-            list-style: none !important;
+        .actions form {
+            display: inline;
+            margin-left: 8px;
         }
 
-        /* Botones generales (números y flechas) */
-        .paginacion-contenedor ul a, 
-        .paginacion-contenedor ul span {
-            padding: 8px 12px !important;
-            border: 1px solid #cbd5e1 !important;
-            background: #ffffff !important;
-            color: #334155 !important;
-            border-radius: 6px !important;
-            text-decoration: none !important;
-            font-size: 14px !important;
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            min-width: 36px;
-            box-sizing: border-box;
+        .danger-button {
+            color: #8b0000;
         }
 
-        /* Iconos SVG */
-        .paginacion-contenedor ul svg {
-            width: 14px !important;
-            height: 14px !important;
-            fill: currentColor;
+        .pagination {
+            margin-top: 18px;
         }
 
-        /* PÁGINA ACTIVA FORZADA */
-        .paginacion-contenedor ul [aria-current="page"] {
-            background-color: #0f172a !important;
-            color: #ffffff !important;
-            border-color: #0f172a !important;
-            font-weight: 700 !important;
-        }
-
-        /* Hover */
-        .paginacion-contenedor ul a:hover {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
-            border-color: #94a3b8 !important;
-        }
-
-        /* Desactivados */
-        .paginacion-contenedor ul [aria-disabled="true"] {
-            background: #f8fafc !important;
-            color: #cbd5e1 !important;
-            border-color: #e2e8f0 !important;
+        .pagination svg,
+        nav[role="navigation"] svg {
+            width: 18px;
+            height: 18px;
         }
     </style>
 </head>
-
 <body>
-    <nav class="app-header">
-        <a href="{{ route('aprendices.index') }}">Gestor ADSO</a>
-    </nav>
-    
-    @if(session('ok'))
-        <div class="flash">{{ session('ok') }}</div>
-    @endif
-    
-    @yield('content')
-</body>
 
+    <nav>
+        <a href="{{ route('aprendices.index') }}">
+            Aprendices
+        </a>
+    </nav>
+
+    @if (session('ok'))
+        <div class="flash">
+            {{ session('ok') }}
+        </div>
+    @endif
+
+    @yield('content')
+
+</body>
 </html>
