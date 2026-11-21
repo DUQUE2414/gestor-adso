@@ -1,70 +1,73 @@
 <?php
 
-// app/Http/Controllers/AprendizController.php
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Aprendiz;
 use App\Http\Requests\StoreUpdateAprendizRequest;
+use App\Models\Aprendiz;
+use Illuminate\Http\Request;
 
 class AprendizController extends Controller
 {
     public function index(Request $request)
     {
-        $search = $request->get('search');
+        $this->authorize('viewAny', Aprendiz::class);
 
-        $aprendices = Aprendiz::when($search, function ($query, $search) {
-                return $query->where('nombre', 'like', "%{$search}%")
-                             ->orWhere('documento', 'like', "%{$search}%")
-                             ->orWhere('correo', 'like', "%{$search}%");
+        $q = $request->query('q');
+
+        $aprendices = Aprendiz::query()
+            ->when($q, function ($query) use ($q) {
+                $query->where(function ($qb) use ($q) {
+                    $qb->where('nombre', 'like', "%{$q}%")
+                        ->orWhere('documento', 'like', "%{$q}%");
+                });
             })
             ->oldest()
             ->paginate(10)
             ->withQueryString();
 
-        return view('aprendices.index', compact('aprendices', 'search'));
+        return view('aprendices.index', compact('aprendices', 'q'));
     }
 
     public function create()
     {
+        $this->authorize('create', Aprendiz::class);
+
         $aprendiz = new Aprendiz();
+
         return view('aprendices.create', compact('aprendiz'));
     }
 
     public function store(StoreUpdateAprendizRequest $request)
     {
+        $this->authorize('create', Aprendiz::class);
+
         Aprendiz::create($request->validated());
 
-        return redirect()
-            ->route('aprendices.index')
-            ->with('ok', 'Aprendiz guardado con éxito');
-    }
-
-    public function show(string $id)
-    {
-        abort(404);
+        return redirect()->route('aprendices.index')->with('ok', 'Aprendiz creado');
     }
 
     public function edit(Aprendiz $aprendiz)
     {
+        $this->authorize('update', $aprendiz);
+
         return view('aprendices.edit', compact('aprendiz'));
     }
 
     public function update(StoreUpdateAprendizRequest $request, Aprendiz $aprendiz)
     {
+        $this->authorize('update', $aprendiz);
+
         $aprendiz->update($request->validated());
 
-        return redirect()
-            ->route('aprendices.index')
-            ->with('ok', 'Aprendiz actualizado correctamente');
+        return redirect()->route('aprendices.index')->with('ok', 'Aprendiz actualizado');
     }
 
     public function destroy(Aprendiz $aprendiz)
     {
+        $this->authorize('delete', $aprendiz);
+
         $aprendiz->delete();
 
-        return redirect()
-            ->route('aprendices.index')
-            ->with('ok', 'Aprendiz eliminado correctamente');
+        return redirect()->route('aprendices.index')->with('ok', 'Aprendiz eliminado');
     }
 }
