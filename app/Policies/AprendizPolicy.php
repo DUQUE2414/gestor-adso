@@ -28,16 +28,16 @@ class AprendizPolicy
 
     public function create(User $user): bool
     {
-        return $user->isInstructor();
+        return in_array($user->role, ['admin', 'instructor'], true);
     }
 
     public function update(User $user, Aprendiz $aprendiz): bool
     {
-        return $user->isInstructor();
+        return in_array($user->role, ['admin', 'instructor'], true);
     }
 
     public function delete(User $user, Aprendiz $aprendiz): bool
     {
-        return false;
+        return $user->isAdmin();
     }
 }

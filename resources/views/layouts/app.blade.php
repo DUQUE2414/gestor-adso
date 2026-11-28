@@ -27,6 +27,15 @@
                     >
                         Aprendices
                     </a>
+
+                    @can('manage-users')
+                        <a
+                            href="{{ route('admin.users.index') }}"
+                            class="{{ request()->routeIs('admin.users.*') ? 'bg-indigo-50 text-indigo-700' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' }} rounded-lg px-3 py-1.5 text-sm font-medium transition"
+                        >
+                            Usuarios
+                        </a>
+                    @endcan
                 @endauth
             </div>
 
