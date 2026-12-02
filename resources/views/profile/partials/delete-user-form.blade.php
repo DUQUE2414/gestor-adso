@@ -28,7 +28,7 @@
             </p>
 
             <div class="mt-6">
-                <x-input-label for="password" value="Contraseña" class="sr-only" />
+                <x-input-label for="password" value="Contraseña" class="sr-only"  />
 
                 <x-text-input
                     id="password"
